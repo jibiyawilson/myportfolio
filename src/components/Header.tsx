@@ -28,8 +28,8 @@ export const Header: React.FC = () => {
 
   const desktopLinkClass = (active: boolean) =>
     active
-      ? 'font-body text-label-lg text-primary font-semibold border-b-2 border-antique-gold pb-0.5 transition-colors duration-state-change whitespace-nowrap'
-      : 'font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap';
+      ? 'font-body text-[13.5px] 2xl:text-label-lg text-primary font-semibold border-b-2 border-antique-gold pb-0.5 transition-colors duration-state-change whitespace-nowrap'
+      : 'font-body text-[13.5px] 2xl:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap';
 
   const mobileLinkClass = (active: boolean) =>
     active
@@ -37,14 +37,14 @@ export const Header: React.FC = () => {
       : 'px-3 py-2.5 rounded-md font-body text-label-lg text-on-surface hover:bg-cloud-white transition-colors';
 
   return (
-    <header className="sticky top-0 z-50 bg-pure-white/85 backdrop-blur-md border-b border-champagne-gold/50 shadow-sm">
+    <header className="sticky top-0 z-50 bg-pure-white/90 backdrop-blur-md border-b border-champagne-gold/50 shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5 sm:py-3">
+        <div className="flex items-center justify-between gap-3 py-2.5 sm:py-3">
           {/* Brand Emblem & Church Name */}
           <Link
             to="/#home"
             onClick={closeMobileMenu}
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-md"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 xl:shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-md"
           >
             <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cloud-white border border-champagne-gold flex items-center justify-center shadow-sm transition-transform duration-state-change group-hover:scale-105">
               <svg
@@ -68,7 +68,7 @@ export const Header: React.FC = () => {
             <div className="flex flex-col min-w-0">
               <span
                 data-design-text-token="title-lg"
-                className="font-headline text-sm sm:text-base lg:text-title-lg text-primary truncate leading-tight"
+                className="font-headline text-[13px] sm:text-[15px] 2xl:text-title-lg font-semibold text-primary leading-snug xl:whitespace-nowrap"
               >
                 {t.navBrandTitle}
               </span>
@@ -82,7 +82,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-5 2xl:gap-6">
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-4 2xl:gap-6">
             <Link to="/#home" className={desktopLinkClass(isHome)}>
               {t.navHome}
             </Link>

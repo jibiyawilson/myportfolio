@@ -76,3 +76,4 @@ export function useScrollReveal(triggerKey?: string): void {
     };
   }, [triggerKey]);
 }
+

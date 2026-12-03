@@ -127,76 +127,65 @@ export const HomePage: React.FC = () => {
         {/* 2. HERO LANDING: FULL-BLEED CHURCH IMAGE ACROSS PAGE WITH HEAVENLY PARALLAX CLOUDS */}
         <section
           id="home"
-          className="relative overflow-hidden bg-cloud-white min-h-[82svh] sm:min-h-[84vh] flex flex-col justify-between items-center pt-6 sm:pt-10 pb-20 sm:pb-24 px-4"
+          className="relative overflow-hidden bg-cloud-white min-h-[76svh] sm:min-h-[82vh] lg:min-h-[88vh] flex flex-col justify-between items-center pt-5 sm:pt-7 pb-14 sm:pb-16 px-4"
         >
           {/* Full-Width Edge-to-Edge Church Photograph & Parallax Heavenly Cloud Atmosphere */}
           <div className="absolute inset-0 pointer-events-none">
-            <div data-parallax-speed="0.18" className="w-full h-full">
+            <div data-parallax-anchor="top" data-parallax-speed="0.16" className="w-full h-full">
               <img
                 src={churchHeroImg}
                 alt="Bethlehem St. Martha Mariyam Syrian Church, Thalakode"
-                className="w-full h-full object-cover object-[center_18%] sm:object-[center_14%] scale-105"
+                className="w-full h-full object-cover object-top"
               />
             </div>
-            <div data-parallax-speed="0.1" className="absolute inset-0">
+            <div data-parallax-anchor="top" data-parallax-speed="0.08" className="absolute inset-0">
               <img
                 src={STITCH_IMAGES.cloudOverlayPng}
                 alt=""
-                className="w-full h-full object-cover opacity-35 mix-blend-screen scale-105"
+                className="w-full h-full object-cover opacity-20 mix-blend-screen"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-b from-pure-white/45 via-transparent to-pure-white/95" />
-            <div className="absolute inset-0 sunlight-glow animate-sun-pulse opacity-85" />
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-pure-white/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-40 sm:h-48 bg-gradient-to-t from-pure-white via-pure-white/75 to-transparent" />
+            <div className="absolute inset-0 sunlight-glow animate-sun-pulse opacity-65" />
           </div>
 
           <HeavenlyClouds variant="hero" />
 
-          {/* Drifting Soft Cloud Formations framing the Church Sky */}
-          <div
-            data-parallax-speed="-0.07"
-            className="absolute top-6 left-2 sm:left-6 w-48 sm:w-72 h-24 sm:h-32 rounded-full bg-pure-white/65 blur-2xl animate-cloud-slow pointer-events-none"
-          />
-          <div
-            data-parallax-speed="0.09"
-            className="absolute top-16 right-2 sm:right-8 w-52 sm:w-80 h-24 sm:h-36 rounded-full bg-pure-white/70 blur-2xl animate-cloud-reverse pointer-events-none"
-          />
-          <div
-            data-parallax-speed="-0.12"
-            className="absolute bottom-14 left-1/4 sm:left-1/3 w-64 sm:w-96 h-24 sm:h-32 rounded-full bg-pure-white/85 blur-2xl animate-cloud-slow pointer-events-none"
-          />
-
-          {/* Top Subtle Sacred Cross Badge */}
-          <div className="relative z-10 inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-pure-white/90 backdrop-blur-sm border border-champagne-gold px-3.5 sm:px-4 py-1.5 shadow-sm max-w-full animate-hero-enter">
-            <svg
-              viewBox="0 0 24 24"
-              className="w-4 h-4 text-antique-gold shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M12 3v18M6 9h12" />
-            </svg>
-            <span
-              data-design-text-token="label-md"
-              className="font-body text-xs sm:text-label-md text-secondary truncate"
-            >
-              {t.heroBadge}
-            </span>
+          {/* Top Subtle Sacred Cross Badge (positioned cleanly in open upper-right sky on desktop, top-center on mobile) */}
+          <div className="relative z-10 w-full max-w-7xl mx-auto flex justify-center sm:justify-end">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pure-white/90 backdrop-blur-md border border-champagne-gold px-3.5 sm:px-4 py-1.5 shadow-sm max-w-full animate-hero-enter">
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4 text-antique-gold shrink-0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M12 3v18M6 9h12" />
+              </svg>
+              <span
+                data-design-text-token="label-md"
+                className="font-body text-xs sm:text-label-md text-secondary truncate"
+              >
+                {t.heroBadge}
+              </span>
+            </div>
           </div>
 
-          {/* Open Sanctuary View Area (keeps church architecture & cross unobstructed) */}
-          <div className="flex-1 min-h-[260px] sm:min-h-[360px]" aria-hidden="true" />
+          {/* Open Sanctuary View Area (keeps church architecture & pinnacle cross completely unobstructed) */}
+          <div className="flex-1 min-h-[260px] sm:min-h-[380px] lg:min-h-[440px]" aria-hidden="true" />
 
-          {/* Bottom Scroll Cue */}
+          {/* Bottom Scroll Cue nestled over the bottom cloud wave */}
           <a
             href="#hero-details"
-            className="relative z-10 inline-flex flex-col items-center gap-1 rounded-full bg-pure-white/85 backdrop-blur-sm border border-champagne-gold/70 px-5 py-2 shadow-sm text-primary hover:text-secondary hover:bg-pure-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold animate-float-gentle animate-hero-enter-delay-2"
+            className="relative z-10 inline-flex items-center gap-2 rounded-full bg-pure-white/95 backdrop-blur-md border border-champagne-gold px-5 py-2 shadow-sm text-primary hover:text-secondary hover:bg-pure-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold animate-float-gentle animate-hero-enter-delay-2"
           >
             <span className="font-body text-xs sm:text-label-sm text-secondary text-center">
               {t.scrollCue}
             </span>
-            <span className="material-symbols-outlined text-[22px]">keyboard_arrow_down</span>
+            <span className="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
           </a>
 
           {/* Soft Cloud Formation Bottom Edge */}
@@ -205,7 +194,7 @@ export const HomePage: React.FC = () => {
               viewBox="0 0 1440 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-12 sm:h-16 md:h-20"
+              className="w-full h-10 sm:h-14 md:h-16"
               preserveAspectRatio="none"
             >
               <path

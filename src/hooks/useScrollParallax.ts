@@ -26,12 +26,19 @@ export function useScrollParallax(triggerKey?: string): void {
       nodes.forEach((el) => {
         const speed = parseFloat(el.dataset.parallaxSpeed || '0');
         if (!speed) return;
+
+        // Top-anchored elements (like the hero church photo) start at exactly 0px at scrollY=0
+        if (el.dataset.parallaxAnchor === 'top') {
+          const offset = Math.min(180, scrollY * speed);
+          el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+          return;
+        }
+
         const rect = el.getBoundingClientRect();
-        // Skip elements far outside viewport to keep scrolling lightweight
         if (rect.bottom < -300 || rect.top > vh + 300) return;
 
         const centerOffset = rect.top + rect.height / 2 - vh / 2;
-        const clamped = Math.max(-240, Math.min(240, centerOffset * speed));
+        const clamped = Math.max(-180, Math.min(180, centerOffset * speed));
         el.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
       });
     };
@@ -53,4 +60,3 @@ export function useScrollParallax(triggerKey?: string): void {
     };
   }, [triggerKey]);
 }
-
