@@ -53,3 +53,4 @@ export function useScrollParallax(triggerKey?: string): void {
     };
   }, [triggerKey]);
 }
+

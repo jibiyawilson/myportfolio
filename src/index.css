@@ -343,6 +343,48 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* Scroll-triggered reveal animations */
+[data-reveal] {
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+[data-reveal='up'][data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+
+[data-reveal='left'][data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal='right'][data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+@media (min-width: 768px) {
+  [data-reveal='left'][data-reveal-state='pending'] {
+    transform: translate3d(-32px, 14px, 0);
+  }
+  [data-reveal='right'][data-reveal-state='pending'] {
+    transform: translate3d(32px, 14px, 0);
+  }
+}
+
+[data-reveal='scale'][data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.95);
+}
+
+[data-reveal][data-reveal-state='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cloud-slow,
   .animate-cloud-reverse,
@@ -373,7 +415,10 @@
   }
   .rise-on-scroll,
   .rise-pending,
-  .rise-visible {
+  .rise-visible,
+  [data-reveal],
+  [data-reveal][data-reveal-state='pending'],
+  [data-reveal][data-reveal-state='visible'] {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;

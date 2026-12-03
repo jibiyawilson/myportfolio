@@ -6,12 +6,14 @@ import { Lightbox } from '../components/Lightbox';
 import { useLanguage } from '../context/LanguageContext';
 import { GALLERY_IMAGES, STITCH_IMAGES } from '../data/churchData';
 import { useScrollParallax } from '../hooks/useScrollParallax';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export const GalleryPage: React.FC = () => {
   const { t } = useLanguage();
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useScrollParallax('gallery');
+  useScrollReveal('gallery');
 
   useEffect(() => {
     document.title = 'ഫോട്ടോ ഗാലറി | Bethlehem St. Martha Mariyam Syrian Church, Thalakode';
@@ -107,6 +109,8 @@ export const GalleryPage: React.FC = () => {
               {GALLERY_IMAGES.map((src, idx) => (
                 <div
                   key={`${src}-${idx}`}
+                  data-reveal="scale"
+                  data-reveal-delay={String((idx % 3) * 90)}
                   role="button"
                   tabIndex={0}
                   onClick={() => setLightboxSrc(src)}

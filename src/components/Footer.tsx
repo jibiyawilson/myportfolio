@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
         </>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div data-reveal="up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-champagne-gold/50">
           <div className="md:col-span-5 flex flex-col gap-3">
             <div className="flex items-center gap-3">

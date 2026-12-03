@@ -5,11 +5,13 @@ import { HeavenlyClouds } from '../components/HeavenlyClouds';
 import { useLanguage } from '../context/LanguageContext';
 import { LEADERSHIP_MEMBERS, STITCH_IMAGES } from '../data/churchData';
 import { useScrollParallax } from '../hooks/useScrollParallax';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export const LeadershipPage: React.FC = () => {
   const { t } = useLanguage();
 
   useScrollParallax('leadership');
+  useScrollReveal('leadership');
 
   useEffect(() => {
     document.title = 'ആത്മീയ നേതൃത്വം | Bethlehem St. Martha Mariyam Syrian Church, Thalakode';
@@ -105,9 +107,11 @@ export const LeadershipPage: React.FC = () => {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
-              {LEADERSHIP_MEMBERS.map((member) => (
+              {LEADERSHIP_MEMBERS.map((member, idx) => (
                 <article
                   key={member.id}
+                  data-reveal="up"
+                  data-reveal-delay={String(idx * 100)}
                   data-component-id="card-elevated"
                   data-component-type="card"
                   data-component-variant="elevated"

@@ -158,3 +158,4 @@ export const HeavenlyClouds: React.FC<HeavenlyCloudsProps> = ({ variant = 'secti
     </>
   );
 };
+
