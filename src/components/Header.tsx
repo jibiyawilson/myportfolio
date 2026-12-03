@@ -1,0 +1,168 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
+
+export const Header: React.FC = () => {
+  const { lang, setLanguage, t } = useLanguage();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isHome = location.pathname === '/';
+  const isLeadership = location.pathname === '/leadership';
+  const isGallery = location.pathname === '/gallery';
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  const desktopLinkClass = (active: boolean) =>
+    active
+      ? 'font-body text-label-lg text-primary font-semibold border-b-2 border-antique-gold pb-0.5 transition-colors duration-state-change'
+      : 'font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change';
+
+  const mobileLinkClass = (active: boolean) =>
+    active
+      ? 'px-3 py-2 rounded-md font-body text-label-lg text-primary bg-cloud-white hover:bg-sky-blue/40'
+      : 'px-3 py-2 rounded-md font-body text-label-lg text-on-surface hover:bg-cloud-white';
+
+  return (
+    <header className="sticky top-0 z-50 bg-pure-white/85 backdrop-blur-md border-b border-champagne-gold/50 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4 py-3">
+          {/* Brand Emblem & Church Name */}
+          <Link
+            to="/#home"
+            onClick={closeMobileMenu}
+            className="flex items-center gap-3 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-md"
+          >
+            <div className="shrink-0 w-10 h-10 rounded-full bg-cloud-white border border-champagne-gold flex items-center justify-center shadow-sm">
+              <svg
+                viewBox="0 0 36 36"
+                className="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="18" cy="18" r="15" stroke="#C5A15B" strokeWidth="1.2" strokeDasharray="2 2" />
+                <path d="M18 7v22M11 14h14" />
+                <circle cx="18" cy="7" r="1.3" fill="#C5A15B" stroke="none" />
+                <circle cx="18" cy="29" r="1.3" fill="#C5A15B" stroke="none" />
+                <circle cx="11" cy="14" r="1.3" fill="#C5A15B" stroke="none" />
+                <circle cx="25" cy="14" r="1.3" fill="#C5A15B" stroke="none" />
+              </svg>
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span
+                data-design-text-token="title-lg"
+                className="font-headline text-title-lg text-primary truncate leading-tight"
+              >
+                {t.navBrandTitle}
+              </span>
+              <span
+                data-design-text-token="label-sm"
+                className="font-label text-label-sm text-secondary truncate"
+              >
+                {t.navBrandSubtitle}
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-6">
+            <Link to="/#home" className={desktopLinkClass(isHome)}>
+              {t.navHome}
+            </Link>
+            <Link to="/leadership" className={desktopLinkClass(isLeadership)}>
+              {t.navLeadership}
+            </Link>
+            <Link to="/#qurbana" className={desktopLinkClass(false)}>
+              {t.navQurbana}
+            </Link>
+            <Link to="/#organizations" className={desktopLinkClass(false)}>
+              {t.navOrgs}
+            </Link>
+            <Link to="/gallery" className={desktopLinkClass(isGallery)}>
+              {t.navGallery}
+            </Link>
+            <Link to="/#contact" className={desktopLinkClass(false)}>
+              {t.navContact}
+            </Link>
+          </nav>
+
+          {/* Language Switcher & Mobile Menu Button */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div
+              className="inline-flex items-center rounded-full bg-cloud-white border border-champagne-gold p-1 shadow-sm"
+              role="group"
+              aria-label="Language Switcher"
+            >
+              <button
+                type="button"
+                id="btn-lang-ml"
+                onClick={() => setLanguage('ml')}
+                className={`px-3 py-1 rounded-full font-body text-label-sm transition-colors duration-state-change ${
+                  lang === 'ml'
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface hover:text-primary'
+                }`}
+              >
+                മലയാളം
+              </button>
+              <button
+                type="button"
+                id="btn-lang-en"
+                onClick={() => setLanguage('en')}
+                className={`px-3 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ${
+                  lang === 'en'
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface hover:text-primary'
+                }`}
+              >
+                English
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-primary border border-outline-variant hover:bg-tertiary-container transition-colors duration-state-change"
+            >
+              <span className="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer Navigation */}
+        <nav
+          id="mobile-nav"
+          className={`${mobileMenuOpen ? 'block' : 'hidden'} xl:hidden pb-4 pt-2 border-t border-outline-variant/60`}
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <Link to="/#home" onClick={closeMobileMenu} className={mobileLinkClass(isHome)}>
+              {t.navHome}
+            </Link>
+            <Link to="/leadership" onClick={closeMobileMenu} className={mobileLinkClass(isLeadership)}>
+              {t.navLeadership}
+            </Link>
+            <Link to="/#qurbana" onClick={closeMobileMenu} className={mobileLinkClass(false)}>
+              {t.navQurbana}
+            </Link>
+            <Link to="/#organizations" onClick={closeMobileMenu} className={mobileLinkClass(false)}>
+              {t.navOrgs}
+            </Link>
+            <Link to="/gallery" onClick={closeMobileMenu} className={mobileLinkClass(isGallery)}>
+              {t.navGallery}
+            </Link>
+            <Link to="/#contact" onClick={closeMobileMenu} className={mobileLinkClass(false)}>
+              {t.navContact}
+            </Link>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+};
