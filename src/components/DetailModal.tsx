@@ -29,22 +29,22 @@ export const DetailModal: React.FC<DetailModalProps> = ({ data, onClose }) => {
   return (
     <div
       id="detail-modal"
-      className="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-pure-white rounded-xl border border-champagne-gold max-w-lg w-full p-6 sm:p-8 heavenly-shadow flex flex-col gap-4"
+        className="bg-pure-white rounded-xl border border-champagne-gold max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 sm:p-8 heavenly-shadow flex flex-col gap-4 animate-modal-enter"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span id="modal-eyebrow" className="font-label text-label-sm text-secondary">
               {data.eyebrow}
             </span>
-            <h3 id="modal-title" className="font-headline text-headline-sm text-primary mt-1">
+            <h3 id="modal-title" className="font-headline text-headline-sm text-primary mt-1 break-words">
               {data.title}
             </h3>
           </div>
@@ -52,7 +52,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({ data, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-full bg-cloud-white border border-outline-variant flex items-center justify-center text-primary hover:bg-sky-blue/40 shrink-0"
+            className="w-9 h-9 rounded-full bg-cloud-white border border-outline-variant flex items-center justify-center text-primary hover:bg-sky-blue/40 shrink-0 transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -64,7 +64,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({ data, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg hover:bg-on-primary-container"
+            className="btn-heavenly rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg hover:bg-on-primary-container transition-colors"
           >
             {t.modalCloseBtn}
           </button>

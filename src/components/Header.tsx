@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -11,32 +11,45 @@ export const Header: React.FC = () => {
   const isLeadership = location.pathname === '/leadership';
   const isGallery = location.pathname === '/gallery';
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   const desktopLinkClass = (active: boolean) =>
     active
-      ? 'font-body text-label-lg text-primary font-semibold border-b-2 border-antique-gold pb-0.5 transition-colors duration-state-change'
-      : 'font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change';
+      ? 'font-body text-label-lg text-primary font-semibold border-b-2 border-antique-gold pb-0.5 transition-colors duration-state-change whitespace-nowrap'
+      : 'font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap';
 
   const mobileLinkClass = (active: boolean) =>
     active
-      ? 'px-3 py-2 rounded-md font-body text-label-lg text-primary bg-cloud-white hover:bg-sky-blue/40'
-      : 'px-3 py-2 rounded-md font-body text-label-lg text-on-surface hover:bg-cloud-white';
+      ? 'px-3 py-2.5 rounded-md font-body text-label-lg text-primary bg-cloud-white hover:bg-sky-blue/40 transition-colors'
+      : 'px-3 py-2.5 rounded-md font-body text-label-lg text-on-surface hover:bg-cloud-white transition-colors';
 
   return (
     <header className="sticky top-0 z-50 bg-pure-white/85 backdrop-blur-md border-b border-champagne-gold/50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 py-3">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5 sm:py-3">
           {/* Brand Emblem & Church Name */}
           <Link
             to="/#home"
             onClick={closeMobileMenu}
-            className="flex items-center gap-3 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-md"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-md"
           >
-            <div className="shrink-0 w-10 h-10 rounded-full bg-cloud-white border border-champagne-gold flex items-center justify-center shadow-sm">
+            <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cloud-white border border-champagne-gold flex items-center justify-center shadow-sm transition-transform duration-state-change group-hover:scale-105">
               <svg
                 viewBox="0 0 36 36"
-                className="w-6 h-6 text-primary"
+                className="w-5 h-5 sm:w-6 sm:h-6 text-primary"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
@@ -55,13 +68,13 @@ export const Header: React.FC = () => {
             <div className="flex flex-col min-w-0">
               <span
                 data-design-text-token="title-lg"
-                className="font-headline text-title-lg text-primary truncate leading-tight"
+                className="font-headline text-sm sm:text-base lg:text-title-lg text-primary truncate leading-tight"
               >
                 {t.navBrandTitle}
               </span>
               <span
                 data-design-text-token="label-sm"
-                className="font-label text-label-sm text-secondary truncate"
+                className="font-label text-[11px] sm:text-label-sm text-secondary truncate"
               >
                 {t.navBrandSubtitle}
               </span>
@@ -69,7 +82,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-6">
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-5 2xl:gap-6">
             <Link to="/#home" className={desktopLinkClass(isHome)}>
               {t.navHome}
             </Link>
@@ -91,9 +104,9 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Language Switcher & Mobile Menu Button */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div
-              className="inline-flex items-center rounded-full bg-cloud-white border border-champagne-gold p-1 shadow-sm"
+              className="inline-flex items-center rounded-full bg-cloud-white border border-champagne-gold p-0.5 sm:p-1 shadow-sm"
               role="group"
               aria-label="Language Switcher"
             >
@@ -101,9 +114,9 @@ export const Header: React.FC = () => {
                 type="button"
                 id="btn-lang-ml"
                 onClick={() => setLanguage('ml')}
-                className={`px-3 py-1 rounded-full font-body text-label-sm transition-colors duration-state-change ${
+                className={`px-2 sm:px-3 py-1 rounded-full font-body text-[11px] sm:text-label-sm transition-colors duration-state-change ${
                   lang === 'ml'
-                    ? 'bg-primary text-on-primary'
+                    ? 'bg-primary text-on-primary shadow-sm'
                     : 'text-on-surface hover:text-primary'
                 }`}
               >
@@ -113,9 +126,9 @@ export const Header: React.FC = () => {
                 type="button"
                 id="btn-lang-en"
                 onClick={() => setLanguage('en')}
-                className={`px-3 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ${
+                className={`px-2 sm:px-3 py-1 rounded-full font-label text-[11px] sm:text-label-sm transition-colors duration-state-change ${
                   lang === 'en'
-                    ? 'bg-primary text-on-primary'
+                    ? 'bg-primary text-on-primary shadow-sm'
                     : 'text-on-surface hover:text-primary'
                 }`}
               >
@@ -129,9 +142,11 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-pure-white text-primary border border-outline-variant hover:bg-tertiary-container transition-colors duration-state-change"
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-pure-white text-primary border border-outline-variant hover:bg-tertiary-container transition-colors duration-state-change"
             >
-              <span className="material-symbols-outlined text-[22px]">menu</span>
+              <span className="material-symbols-outlined text-[20px] sm:text-[22px]">
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
@@ -139,9 +154,12 @@ export const Header: React.FC = () => {
         {/* Mobile Drawer Navigation */}
         <nav
           id="mobile-nav"
-          className={`${mobileMenuOpen ? 'block' : 'hidden'} xl:hidden pb-4 pt-2 border-t border-outline-variant/60`}
+          aria-label="Mobile Navigation"
+          className={`xl:hidden overflow-hidden transition-all duration-300 ease-out ${
+            mobileMenuOpen ? 'max-h-72 opacity-100 pb-4 pt-2 border-t border-outline-variant/60' : 'max-h-0 opacity-0'
+          }`}
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-2">
             <Link to="/#home" onClick={closeMobileMenu} className={mobileLinkClass(isHome)}>
               {t.navHome}
             </Link>

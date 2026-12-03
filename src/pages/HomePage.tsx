@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { DetailModal, DetailModalData } from '../components/DetailModal';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import { HeavenlyClouds } from '../components/HeavenlyClouds';
 import { useLanguage } from '../context/LanguageContext';
 import {
   DEFAULT_SCHEDULES,
@@ -11,6 +12,7 @@ import {
   STITCH_IMAGES,
   ScheduleItem,
 } from '../data/churchData';
+import { useScrollParallax } from '../hooks/useScrollParallax';
 
 function loadSavedSchedules(): ScheduleItem[] {
   try {
@@ -42,6 +44,8 @@ export const HomePage: React.FC = () => {
   const [draftTimes, setDraftTimes] = useState<string[]>([]);
   const [modalData, setModalData] = useState<DetailModalData | null>(null);
 
+  useScrollParallax('home');
+
   useEffect(() => {
     document.title =
       'ബെത്‌ലഹേം സെന്റ് മർത്ത മറിയം സുറിയാനി പള്ളി, തളക്കോട് | Bethlehem St. Martha Mariyam Syrian Church, Thalakode';
@@ -71,7 +75,7 @@ export const HomePage: React.FC = () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     const handleScroll = () => {
@@ -152,41 +156,56 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-pure-white">
+    <div className="min-h-screen flex flex-col bg-pure-white overflow-x-clip">
       <Header />
 
       <main className="flex-1">
-        {/* 2. HERO LANDING: FULL-BLEED CHURCH IMAGE ACROSS PAGE (NO BORDER) */}
+        {/* 2. HERO LANDING: FULL-BLEED CHURCH IMAGE ACROSS PAGE WITH HEAVENLY PARALLAX CLOUDS */}
         <section
           id="home"
-          className="relative overflow-hidden bg-cloud-white min-h-[78vh] flex flex-col justify-between items-center pt-10 pb-24"
+          className="relative overflow-hidden bg-cloud-white min-h-[82svh] sm:min-h-[78vh] flex flex-col justify-between items-center pt-8 sm:pt-10 pb-20 sm:pb-24 px-4"
         >
-          {/* Full-Width Edge-to-Edge Church Photograph & Heavenly Cloud Atmosphere */}
+          {/* Full-Width Edge-to-Edge Church Photograph & Parallax Heavenly Cloud Atmosphere */}
           <div className="absolute inset-0 pointer-events-none">
-            <img
-              src={STITCH_IMAGES.heavenlyCloudsHero}
-              alt="Bethlehem St. Martha Mariyam Syrian Church, Thalakode"
-              className="w-full h-full object-cover"
-            />
-            <img
-              src={STITCH_IMAGES.cloudOverlayPng}
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-screen"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-pure-white/55 via-transparent to-pure-white/95" />
+            <div data-parallax-speed="0.2" className="w-full h-full">
+              <img
+                src={STITCH_IMAGES.heavenlyCloudsHero}
+                alt="Bethlehem St. Martha Mariyam Syrian Church, Thalakode"
+                className="w-full h-full object-cover scale-110"
+              />
+            </div>
+            <div data-parallax-speed="0.12" className="absolute inset-0">
+              <img
+                src={STITCH_IMAGES.cloudOverlayPng}
+                alt=""
+                className="w-full h-full object-cover opacity-55 mix-blend-screen scale-105"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-pure-white/60 via-sky-blue/10 to-pure-white/95" />
             <div className="absolute inset-0 sunlight-glow animate-sun-pulse" />
           </div>
 
+          <HeavenlyClouds variant="hero" />
+
           {/* Drifting Soft Cloud Formations */}
-          <div className="absolute top-6 left-6 w-72 h-32 rounded-full bg-pure-white/80 blur-2xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute top-16 right-8 w-80 h-36 rounded-full bg-pure-white/85 blur-2xl animate-cloud-reverse pointer-events-none" />
-          <div className="absolute bottom-14 left-1/3 w-96 h-32 rounded-full bg-pure-white/90 blur-2xl animate-cloud-slow pointer-events-none" />
+          <div
+            data-parallax-speed="-0.07"
+            className="absolute top-6 left-2 sm:left-6 w-48 sm:w-72 h-24 sm:h-32 rounded-full bg-pure-white/80 blur-2xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.09"
+            className="absolute top-16 right-2 sm:right-8 w-52 sm:w-80 h-24 sm:h-36 rounded-full bg-pure-white/85 blur-2xl animate-cloud-reverse pointer-events-none"
+          />
+          <div
+            data-parallax-speed="-0.12"
+            className="absolute bottom-14 left-1/4 sm:left-1/3 w-64 sm:w-96 h-24 sm:h-32 rounded-full bg-pure-white/90 blur-2xl animate-cloud-slow pointer-events-none"
+          />
 
           {/* Top Subtle Sacred Cross Badge */}
-          <div className="relative z-10 inline-flex items-center gap-2.5 rounded-full bg-pure-white/90 border border-champagne-gold px-4 py-1.5 shadow-sm">
+          <div className="relative z-10 inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-pure-white/90 backdrop-blur-sm border border-champagne-gold px-3.5 sm:px-4 py-1.5 shadow-sm max-w-full animate-hero-enter">
             <svg
               viewBox="0 0 24 24"
-              className="w-4 h-4 text-antique-gold"
+              className="w-4 h-4 text-antique-gold shrink-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -194,20 +213,32 @@ export const HomePage: React.FC = () => {
             >
               <path d="M12 3v18M6 9h12" />
             </svg>
-            <span data-design-text-token="label-md" className="font-body text-label-md text-secondary">
+            <span
+              data-design-text-token="label-md"
+              className="font-body text-xs sm:text-label-md text-secondary truncate"
+            >
               {t.heroBadge}
             </span>
           </div>
 
           {/* Center Sanctuary Photo Placeholder Overlay (No Border Box) */}
-          <div className="relative z-10 max-w-2xl mx-auto px-4 text-center flex flex-col items-center gap-3 my-auto py-16">
-            <div className="w-20 h-20 rounded-full bg-pure-white/90 border border-champagne-gold flex items-center justify-center shadow-sm text-primary animate-float-gentle">
-              <span className="material-symbols-outlined text-[42px]">church</span>
+          <div
+            data-parallax-speed="-0.05"
+            className="relative z-10 max-w-2xl mx-auto px-2 sm:px-4 text-center flex flex-col items-center gap-3 my-auto py-10 sm:py-16 animate-hero-enter-delay-1"
+          >
+            <div className="celestial-halo w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-pure-white/95 border border-champagne-gold flex items-center justify-center shadow-sm text-primary animate-float-gentle">
+              <span className="material-symbols-outlined text-[34px] sm:text-[42px]">church</span>
             </div>
-            <span data-design-text-token="headline-sm" className="font-headline text-headline-sm text-primary">
+            <span
+              data-design-text-token="headline-sm"
+              className="font-headline text-lg sm:text-headline-sm text-primary"
+            >
               {t.heroPhotoTitle}
             </span>
-            <span data-design-text-token="body-md" className="font-body text-body-md text-on-surface max-w-md">
+            <span
+              data-design-text-token="body-md"
+              className="font-body text-sm sm:text-body-md text-on-surface max-w-md"
+            >
               {t.heroPhotoNote}
             </span>
           </div>
@@ -215,9 +246,11 @@ export const HomePage: React.FC = () => {
           {/* Bottom Scroll Cue */}
           <a
             href="#hero-details"
-            className="relative z-10 inline-flex flex-col items-center gap-1.5 text-primary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-full px-4 py-1 animate-float-gentle"
+            className="relative z-10 inline-flex flex-col items-center gap-1.5 text-primary hover:text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-full px-4 py-1 animate-float-gentle animate-hero-enter-delay-2"
           >
-            <span className="font-body text-label-sm text-secondary">{t.scrollCue}</span>
+            <span className="font-body text-xs sm:text-label-sm text-secondary text-center">
+              {t.scrollCue}
+            </span>
             <span className="material-symbols-outlined text-[22px]">keyboard_arrow_down</span>
           </a>
 
@@ -227,7 +260,7 @@ export const HomePage: React.FC = () => {
               viewBox="0 0 1440 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-14 sm:h-20"
+              className="w-full h-12 sm:h-16 md:h-20"
               preserveAspectRatio="none"
             >
               <path
@@ -241,47 +274,54 @@ export const HomePage: React.FC = () => {
         {/* 3. RISING CHURCH DETAILS & TITLE (REVEALS ON SCROLL) */}
         <section
           id="hero-details"
-          className="py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/70 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/70 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-20">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.1" className="absolute inset-0 pointer-events-none opacity-25">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
-          <div className="absolute -top-10 right-10 w-72 h-32 rounded-full bg-sky-blue/30 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-4 left-10 w-64 h-28 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.06"
+            className="absolute -top-10 right-4 sm:right-10 w-56 sm:w-72 h-24 sm:h-32 rounded-full bg-sky-blue/30 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.06"
+            className="absolute bottom-4 left-4 sm:left-10 w-52 sm:w-64 h-24 sm:h-28 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-6 rise-on-scroll">
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-5 sm:gap-6 rise-on-scroll">
             <h1
               data-design-text-token="display-md"
-              className="font-editorial text-display-md-mobile lg:text-display-md text-primary text-balance"
+              className="font-editorial text-display-md-mobile sm:text-[34px] sm:leading-[44px] lg:text-display-md text-primary text-balance"
             >
               {t.heroTitle}
             </h1>
 
-            <p data-design-text-token="headline-sm" className="font-headline text-headline-sm text-tertiary">
+            <p data-design-text-token="headline-sm" className="font-headline text-lg sm:text-headline-sm text-tertiary">
               {t.heroLocation}
             </p>
 
             {/* Delicate Golden Divider */}
-            <div className="flex items-center gap-3 w-48" aria-hidden="true">
+            <div className="flex items-center gap-3 w-40 sm:w-48" aria-hidden="true">
               <div className="h-px flex-1 bg-antique-gold/60" />
-              <span className="w-2 h-2 rotate-45 bg-antique-gold" />
+              <span className="w-2.5 h-2.5 rotate-45 bg-antique-gold animate-cross-glow" />
               <div className="h-px flex-1 bg-antique-gold/60" />
             </div>
 
             <p
               data-design-text-token="body-lg"
-              className="font-body text-body-lg text-on-surface max-w-prose text-pretty"
+              className="font-body text-base sm:text-body-lg text-on-surface max-w-prose text-pretty"
             >
               {t.heroTagline}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto">
               <a
                 href="#welcome"
                 data-component-id="button-primary"
                 data-component-type="button"
                 data-component-variant="primary"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3.5 shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
+                className="btn-heavenly w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 sm:px-7 py-3 sm:py-3.5 shadow-sm transition-all duration-state-change ease-state-change hover:bg-on-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
               >
                 <span data-design-text-token="label-lg" className="font-body text-label-lg">
                   {t.heroBtnDiscover}
@@ -296,7 +336,7 @@ export const HomePage: React.FC = () => {
                 data-component-id="button-secondary"
                 data-component-type="button"
                 data-component-variant="secondary"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-pure-white text-primary border border-champagne-gold px-7 py-3.5 shadow-sm transition-colors duration-state-change ease-state-change hover:bg-cloud-white hover:border-antique-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-pure-white text-primary border border-champagne-gold px-6 sm:px-7 py-3 sm:py-3.5 shadow-sm transition-all duration-state-change ease-state-change hover:bg-cloud-white hover:border-antique-gold hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
               >
                 <span data-design-text-token="label-lg" className="font-body text-label-lg">
                   {t.heroBtnContact}
@@ -309,13 +349,20 @@ export const HomePage: React.FC = () => {
         {/* 4. WELCOME SECTION (HEAVENLY CLOUD VEIL) */}
         <section
           id="welcome"
-          className="py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-30">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.09" className="absolute inset-0 pointer-events-none opacity-30">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
-          <div className="absolute top-12 left-8 w-80 h-36 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-12 right-12 w-72 h-32 rounded-full bg-sky-blue/30 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.08"
+            className="absolute top-12 left-4 sm:left-8 w-56 sm:w-80 h-28 sm:h-36 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.08"
+            className="absolute bottom-12 right-4 sm:right-12 w-52 sm:w-72 h-24 sm:h-32 rounded-full bg-sky-blue/30 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           {/* Soft Cloud Top Edge */}
           <div
@@ -326,7 +373,7 @@ export const HomePage: React.FC = () => {
               viewBox="0 0 1440 60"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-10"
+              className="w-full h-8 sm:h-10"
               preserveAspectRatio="none"
             >
               <path
@@ -337,9 +384,9 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 rise-on-scroll">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-5">
-                <div className="rounded-xl bg-pure-white p-2.5 border border-champagne-gold/70 heavenly-shadow">
+                <div className="heavenly-card rounded-xl bg-pure-white p-2 sm:p-2.5 border border-champagne-gold/70 heavenly-shadow">
                   <img
                     src={STITCH_IMAGES.sacredAltarLight}
                     alt="Sacred cross and altar candles bathed in gentle morning light"
@@ -348,13 +395,13 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col gap-5">
+              <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
                 <span data-design-text-token="label-md" className="font-body text-label-md text-secondary">
                   {t.welcomeEyebrow}
                 </span>
                 <h2
                   data-design-text-token="headline-lg"
-                  className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary text-balance"
+                  className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary text-balance"
                 >
                   {t.welcomeHeading}
                 </h2>
@@ -367,7 +414,7 @@ export const HomePage: React.FC = () => {
 
                 <p
                   data-design-text-token="body-lg"
-                  className="font-body text-body-lg text-on-surface leading-relaxed text-pretty"
+                  className="font-body text-base sm:text-body-lg text-on-surface leading-relaxed text-pretty"
                 >
                   {t.welcomePara1}
                 </p>
@@ -380,8 +427,8 @@ export const HomePage: React.FC = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="flex items-start gap-3 p-4 rounded-lg bg-pure-white border border-outline-variant/70 heavenly-shadow">
-                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">
+                  <div className="heavenly-card flex items-start gap-3 p-4 rounded-lg bg-pure-white border border-outline-variant/70 heavenly-shadow">
+                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
                       volunteer_activism
                     </span>
                     <div>
@@ -389,8 +436,8 @@ export const HomePage: React.FC = () => {
                       <p className="font-body text-body-sm text-on-surface-variant">{t.welcomeCard1Desc}</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 rounded-lg bg-pure-white border border-outline-variant/70 heavenly-shadow">
-                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">
+                  <div className="heavenly-card flex items-start gap-3 p-4 rounded-lg bg-pure-white border border-outline-variant/70 heavenly-shadow">
+                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
                       auto_awesome
                     </span>
                     <div>
@@ -407,29 +454,36 @@ export const HomePage: React.FC = () => {
         {/* 5. ABOUT OUR CHURCH (EDITORIAL TIMELINE & HERITAGE) */}
         <section
           id="about"
-          className="py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/60 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/60 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-20">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.08" className="absolute inset-0 pointer-events-none opacity-25">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
           <div className="absolute inset-0 sunlight-glow animate-sun-pulse pointer-events-none opacity-70" />
-          <div className="absolute top-10 left-0 w-72 h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-10 right-0 w-80 h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.07"
+            className="absolute top-10 left-0 w-56 sm:w-72 h-28 sm:h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.07"
+            className="absolute bottom-10 right-0 w-56 sm:w-80 h-28 sm:h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 rise-on-scroll">
-            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-14">
+            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-10 sm:mb-14">
               <span className="font-body text-label-md text-secondary">{t.aboutEyebrow}</span>
-              <h2 className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+              <h2 className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary text-balance">
                 {t.aboutHeading}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant text-pretty">{t.aboutIntro}</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-7 relative pl-6 sm:pl-8 border-l-2 border-champagne-gold flex flex-col gap-8">
-                <article className="relative bg-cloud-white rounded-lg p-6 border border-outline-variant/80 heavenly-shadow">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+              <div className="lg:col-span-7 relative pl-6 sm:pl-8 border-l-2 border-champagne-gold flex flex-col gap-6 sm:gap-8">
+                <article className="heavenly-card relative bg-cloud-white rounded-lg p-5 sm:p-6 border border-outline-variant/80 heavenly-shadow">
                   <span
-                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white"
+                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white animate-cross-glow"
                     aria-hidden="true"
                   />
                   <span className="inline-block font-label text-label-sm text-secondary mb-1">
@@ -441,9 +495,9 @@ export const HomePage: React.FC = () => {
                   </p>
                 </article>
 
-                <article className="relative bg-cloud-white rounded-lg p-6 border border-outline-variant/80 heavenly-shadow">
+                <article className="heavenly-card relative bg-cloud-white rounded-lg p-5 sm:p-6 border border-outline-variant/80 heavenly-shadow">
                   <span
-                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white"
+                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white animate-cross-glow"
                     aria-hidden="true"
                   />
                   <span className="inline-block font-label text-label-sm text-secondary mb-1">
@@ -455,9 +509,9 @@ export const HomePage: React.FC = () => {
                   </p>
                 </article>
 
-                <article className="relative bg-cloud-white rounded-lg p-6 border border-outline-variant/80 heavenly-shadow">
+                <article className="heavenly-card relative bg-cloud-white rounded-lg p-5 sm:p-6 border border-outline-variant/80 heavenly-shadow">
                   <span
-                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white"
+                    className="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-antique-gold ring-4 ring-pure-white animate-cross-glow"
                     aria-hidden="true"
                   />
                   <span className="inline-block font-label text-label-sm text-secondary mb-1">
@@ -471,12 +525,12 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-6">
-                <div className="rounded-xl bg-cloud-white p-3 border border-champagne-gold/70 heavenly-shadow">
+                <div className="heavenly-card rounded-xl bg-cloud-white p-2.5 sm:p-3 border border-champagne-gold/70 heavenly-shadow">
                   <div className="rounded-lg overflow-hidden bg-pure-white aspect-[4/3] flex flex-col items-center justify-center">
                     <img
                       src={STITCH_IMAGES.keralaFeastLight}
                       alt="Traditional Kerala church oil lamp and jasmine flowers"
-                      className="w-full h-full object-cover rounded-md"
+                      className="w-full h-full object-cover rounded-md transition-transform duration-surface-enter hover:scale-[1.03]"
                     />
                   </div>
                   <p className="pt-3 px-2 font-body text-body-sm text-secondary text-center">
@@ -484,7 +538,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-cloud-white p-6 border border-champagne-gold/60 heavenly-shadow flex flex-col gap-3">
+                <div className="heavenly-card rounded-lg bg-cloud-white p-5 sm:p-6 border border-champagne-gold/60 heavenly-shadow flex flex-col gap-3">
                   <h3 className="font-headline text-title-lg text-primary">{t.aboutPillarTitle}</h3>
                   <ul className="flex flex-col gap-2.5 font-body text-body-sm text-on-surface-variant">
                     <li className="flex items-center gap-2.5">
@@ -509,19 +563,26 @@ export const HomePage: React.FC = () => {
         {/* 7. HOLY QURBANA & PRAYER SCHEDULE (DYNAMICALLY EDITABLE) */}
         <section
           id="qurbana"
-          className="py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/75 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/75 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-25">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.08" className="absolute inset-0 pointer-events-none opacity-25">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
-          <div className="absolute top-8 right-12 w-72 h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-8 left-12 w-80 h-32 rounded-full bg-sky-blue/20 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.06"
+            className="absolute top-8 right-4 sm:right-12 w-56 sm:w-72 h-24 sm:h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.07"
+            className="absolute bottom-8 left-4 sm:left-12 w-56 sm:w-80 h-24 sm:h-32 rounded-full bg-sky-blue/20 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 rise-on-scroll">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div className="flex flex-col gap-3 max-w-2xl">
                 <span className="font-body text-label-md text-secondary">{t.qurbanaEyebrow}</span>
-                <h2 className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary">
+                <h2 className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary">
                   {t.qurbanaHeading}
                 </h2>
                 <p className="font-body text-body-sm text-on-surface-variant">{t.qurbanaNote}</p>
@@ -530,21 +591,24 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleToggleEditor}
-                className="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-cloud-white text-primary border border-champagne-gold px-5 py-2.5 shadow-sm hover:bg-sky-blue/30 transition-colors duration-state-change"
+                className="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-cloud-white text-primary border border-champagne-gold px-5 py-2.5 shadow-sm hover:bg-sky-blue/30 hover:border-antique-gold transition-all duration-state-change"
               >
                 <span className="material-symbols-outlined text-[18px] text-secondary">edit_calendar</span>
                 <span className="font-body text-label-lg">{t.qurbanaEditBtn}</span>
               </button>
             </div>
 
-            <div id="schedule-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div
+              id="schedule-grid"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+            >
               {schedules.map((item) => (
                 <article
                   key={item.id}
                   data-component-id="card-schedule"
                   data-component-type="card"
                   data-component-variant="elevated"
-                  className="h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-champagne-gold/70 p-6 heavenly-shadow"
+                  className="heavenly-card h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-champagne-gold/70 p-5 sm:p-6 heavenly-shadow"
                 >
                   <div className="flex flex-col gap-3">
                     <span className="w-10 h-10 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
@@ -559,7 +623,7 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div className="pt-3 border-t border-outline-variant/60 flex items-center gap-2 text-secondary">
                     <span className="material-symbols-outlined text-[18px] shrink-0">schedule</span>
-                    <span className="font-body text-label-md tabular-nums">
+                    <span className="font-body text-label-md tabular-nums break-words">
                       {lang === 'ml' ? item.mlTime : item.enTime}
                     </span>
                   </div>
@@ -570,7 +634,7 @@ export const HomePage: React.FC = () => {
             {editorOpen && (
               <div
                 id="schedule-editor"
-                className="mt-8 rounded-lg bg-cloud-white border border-champagne-gold p-6 heavenly-shadow"
+                className="mt-8 rounded-lg bg-cloud-white border border-champagne-gold p-5 sm:p-6 heavenly-shadow animate-modal-enter"
               >
                 <div className="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-outline-variant/60">
                   <h3 className="font-headline text-title-lg text-primary">{t.scheduleEditorTitle}</h3>
@@ -606,14 +670,14 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleResetSchedules}
-                    className="rounded-full px-5 py-2 border border-outline-variant text-on-surface font-body text-label-lg hover:bg-pure-white"
+                    className="rounded-full px-5 py-2 border border-outline-variant text-on-surface font-body text-label-lg hover:bg-pure-white transition-colors"
                   >
                     {t.scheduleResetBtn}
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveSchedules}
-                    className="rounded-full px-6 py-2 bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container"
+                    className="btn-heavenly rounded-full px-6 py-2 bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container transition-colors"
                   >
                     {t.scheduleSaveBtn}
                   </button>
@@ -626,32 +690,42 @@ export const HomePage: React.FC = () => {
         {/* 8. CHURCH ORGANIZATIONS (CLOUD VEIL BACKDROP) */}
         <section
           id="organizations"
-          className="py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-cloud-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-cloud-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-35">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.1" className="absolute inset-0 pointer-events-none opacity-35">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
           <div className="absolute inset-0 sunlight-glow animate-sun-pulse pointer-events-none opacity-65" />
-          <div className="absolute top-10 left-8 w-80 h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-10 right-8 w-80 h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.08"
+            className="absolute top-10 left-4 sm:left-8 w-56 sm:w-80 h-24 sm:h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.08"
+            className="absolute bottom-10 right-4 sm:right-8 w-56 sm:w-80 h-24 sm:h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 rise-on-scroll">
-            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-12">
+            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-10 sm:mb-12">
               <span className="font-body text-label-md text-secondary">{t.orgsEyebrow}</span>
-              <h2 className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary">
+              <h2 className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary">
                 {t.orgsHeading}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant text-pretty">{t.orgsSub}</p>
             </div>
 
-            <div id="organizations-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div
+              id="organizations-grid"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+            >
               {ORGANIZATIONS.map((org) => (
                 <article
                   key={org.id}
                   data-component-id="card-org"
                   data-component-type="card"
                   data-component-variant="action"
-                  className="h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-outline-variant/80 p-6 heavenly-shadow transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1"
+                  className="heavenly-card h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-outline-variant/80 p-5 sm:p-6 heavenly-shadow"
                 >
                   <div className="flex flex-col gap-3">
                     <span className="w-11 h-11 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
@@ -668,10 +742,12 @@ export const HomePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openOrgModal(org.id)}
-                      className="inline-flex items-center gap-1 text-primary hover:text-secondary font-body text-label-lg transition-colors"
+                      className="group inline-flex items-center gap-1 text-primary hover:text-secondary font-body text-label-lg transition-colors"
                     >
                       <span>{t.readMore}</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <span className="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-1">
+                        arrow_forward
+                      </span>
                     </button>
                   </footer>
                 </article>
@@ -683,46 +759,56 @@ export const HomePage: React.FC = () => {
         {/* 9. EVENTS & ANNOUNCEMENTS */}
         <section
           id="events"
-          className="py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/60 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-pure-white via-cloud-white/60 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-20">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.08" className="absolute inset-0 pointer-events-none opacity-25">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
-          <div className="absolute top-10 right-10 w-72 h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-8 left-8 w-80 h-32 rounded-full bg-sky-blue/20 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.06"
+            className="absolute top-10 right-4 sm:right-10 w-56 sm:w-72 h-24 sm:h-32 rounded-full bg-sky-blue/25 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.06"
+            className="absolute bottom-8 left-4 sm:left-8 w-56 sm:w-80 h-24 sm:h-32 rounded-full bg-sky-blue/20 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 rise-on-scroll">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <div className="flex flex-col gap-3">
                 <span className="font-body text-label-md text-secondary">{t.eventsEyebrow}</span>
-                <h2 className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary">
+                <h2 className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary">
                   {t.eventsHeading}
                 </h2>
               </div>
               <p className="font-body text-body-sm text-on-surface-variant max-w-md">{t.eventsSub}</p>
             </div>
 
-            <div id="events-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div
+              id="events-grid"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+            >
               {EVENTS.map((ev) => (
                 <article
                   key={ev.id}
                   data-component-id="card-event"
                   data-component-type="card"
                   data-component-variant="action"
-                  className="h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-champagne-gold/70 overflow-hidden heavenly-shadow transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1"
+                  className="heavenly-card group h-full flex flex-col justify-between gap-4 rounded-lg bg-pure-white border border-champagne-gold/70 overflow-hidden heavenly-shadow"
                 >
                   <div>
                     <div className="relative aspect-[16/10] bg-cloud-white overflow-hidden">
                       <img
                         src={ev.img}
                         alt={lang === 'ml' ? ev.mlTitle : ev.enTitle}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
                       />
-                      <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container border border-antique-gold/50 px-3 py-1 font-label text-label-sm">
+                      <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container border border-antique-gold/50 px-3 py-1 font-label text-label-sm shadow-sm">
                         {lang === 'ml' ? ev.dateMl : ev.dateEn}
                       </span>
                     </div>
-                    <div className="p-6 pb-2 flex flex-col gap-2">
+                    <div className="p-5 sm:p-6 pb-2 flex flex-col gap-2">
                       <h3 className="font-headline text-title-md text-primary">
                         {lang === 'ml' ? ev.mlTitle : ev.enTitle}
                       </h3>
@@ -731,14 +817,16 @@ export const HomePage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <footer className="px-6 pb-5 pt-3 border-t border-outline-variant/50 flex justify-end">
+                  <footer className="px-5 sm:px-6 pb-5 pt-3 border-t border-outline-variant/50 flex justify-end">
                     <button
                       type="button"
                       onClick={() => openEventModal(ev.id)}
                       className="inline-flex items-center gap-1 text-primary hover:text-secondary font-body text-label-lg transition-colors"
                     >
                       <span>{t.moreInfo}</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <span className="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-1">
+                        arrow_forward
+                      </span>
                     </button>
                   </footer>
                 </article>
@@ -750,45 +838,58 @@ export const HomePage: React.FC = () => {
         {/* 10. CONTACT & LOCATION (DIRECT PHONE, ADDRESS & MAP — NO FORM) */}
         <section
           id="contact"
-          className="py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-pure-white relative overflow-hidden"
+          className="py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-cloud-white via-sky-blue/25 to-pure-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 pointer-events-none opacity-30">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.09" className="absolute inset-0 pointer-events-none opacity-30">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
           <div className="absolute inset-0 sunlight-glow animate-sun-pulse pointer-events-none opacity-60" />
-          <div className="absolute top-12 left-10 w-72 h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-12 right-10 w-80 h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <HeavenlyClouds variant="section" />
+          <div
+            data-parallax-speed="-0.07"
+            className="absolute top-12 left-4 sm:left-10 w-56 sm:w-72 h-24 sm:h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="0.07"
+            className="absolute bottom-12 right-4 sm:right-10 w-56 sm:w-80 h-24 sm:h-32 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 rise-on-scroll">
-            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-12">
+            <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-3 mb-10 sm:mb-12">
               <span className="font-body text-label-md text-secondary">{t.contactEyebrow}</span>
-              <h2 className="font-editorial text-headline-lg-mobile lg:text-headline-lg text-primary">
+              <h2 className="font-editorial text-headline-lg-mobile sm:text-[30px] sm:leading-[40px] lg:text-headline-lg text-primary">
                 {t.contactHeading}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
               {/* Left 6 Cols: Direct Contact Cards (Phone, WhatsApp, Email, Address) */}
-              <div className="lg:col-span-6 rounded-lg bg-pure-white border border-champagne-gold/70 p-6 sm:p-8 heavenly-shadow flex flex-col justify-between gap-6">
+              <div className="lg:col-span-6 rounded-lg bg-pure-white border border-champagne-gold/70 p-5 sm:p-8 heavenly-shadow flex flex-col justify-between gap-6">
                 <div className="flex flex-col gap-5">
-                  <h3 className="font-headline text-title-lg text-primary">{t.contactChurchName}</h3>
+                  <h3 className="font-headline text-title-lg text-primary break-words">
+                    {t.contactChurchName}
+                  </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="p-4 rounded-md bg-cloud-white border border-outline-variant/70 flex items-start gap-3">
-                      <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">call</span>
-                      <div>
+                      <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
+                        call
+                      </span>
+                      <div className="min-w-0">
                         <p className="font-label text-label-md text-primary">{t.contactPhoneLabel}</p>
-                        <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                        <p className="font-body text-body-sm text-on-surface-variant tabular-nums break-words">
                           {t.contactPhoneValue}
                         </p>
                       </div>
                     </div>
 
                     <div className="p-4 rounded-md bg-cloud-white border border-outline-variant/70 flex items-start gap-3">
-                      <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">chat</span>
-                      <div>
+                      <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
+                        chat
+                      </span>
+                      <div className="min-w-0">
                         <p className="font-label text-label-md text-primary">{t.contactWhatsappLabel}</p>
-                        <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                        <p className="font-body text-body-sm text-on-surface-variant tabular-nums break-words">
                           {t.contactWhatsappValue}
                         </p>
                       </div>
@@ -796,20 +897,24 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">mail</span>
-                    <div>
+                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
+                      mail
+                    </span>
+                    <div className="min-w-0">
                       <p className="font-label text-label-md text-primary">{t.contactEmailLabel}</p>
-                      <p className="font-body text-body-sm text-on-surface-variant">{t.contactEmailValue}</p>
+                      <p className="font-body text-body-sm text-on-surface-variant break-words">
+                        {t.contactEmailValue}
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5">
+                    <span className="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">
                       location_on
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-label text-label-md text-primary">{t.contactAddressLabel}</p>
-                      <p className="font-body text-body-sm text-on-surface-variant">
+                      <p className="font-body text-body-sm text-on-surface-variant break-words">
                         {t.contactAddressValue}
                       </p>
                     </div>
@@ -824,7 +929,7 @@ export const HomePage: React.FC = () => {
                     data-component-id="button-primary"
                     data-component-type="button"
                     data-component-variant="primary"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3.5 shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
+                    className="btn-heavenly w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 sm:px-7 py-3 sm:py-3.5 shadow-sm transition-all duration-state-change ease-state-change hover:bg-on-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
                   >
                     <span className="material-symbols-outlined text-[18px]">directions</span>
                     <span data-design-text-token="label-lg" className="font-body text-label-lg">
@@ -833,7 +938,7 @@ export const HomePage: React.FC = () => {
                   </a>
                   <Link
                     to="/leadership"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-pure-white text-primary border border-champagne-gold px-6 py-3.5 shadow-sm transition-colors duration-state-change ease-state-change hover:bg-cloud-white hover:border-antique-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-pure-white text-primary border border-champagne-gold px-6 py-3 sm:py-3.5 shadow-sm transition-all duration-state-change ease-state-change hover:bg-cloud-white hover:border-antique-gold hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2"
                   >
                     <span className="font-body text-label-lg">{t.navLeadership}</span>
                   </Link>
@@ -842,8 +947,8 @@ export const HomePage: React.FC = () => {
 
               {/* Right 6 Cols: Google Maps Integration & Parish Office Hours */}
               <div className="lg:col-span-6 flex flex-col gap-6">
-                <div className="flex-1 rounded-lg bg-pure-white border border-champagne-gold/70 p-8 text-center flex flex-col items-center justify-center gap-3 min-h-[240px] heavenly-shadow">
-                  <span className="w-12 h-12 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center">
+                <div className="heavenly-card flex-1 rounded-lg bg-pure-white border border-champagne-gold/70 p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-3 min-h-[220px] sm:min-h-[240px] heavenly-shadow">
+                  <span className="celestial-halo w-12 h-12 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center">
                     <span className="material-symbols-outlined text-[28px]">map</span>
                   </span>
                   <p className="font-headline text-title-md text-primary">{t.contactMapTitle}</p>
@@ -852,11 +957,11 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-pure-white border border-outline-variant/80 p-6 heavenly-shadow flex items-start gap-4">
+                <div className="heavenly-card rounded-lg bg-pure-white border border-outline-variant/80 p-5 sm:p-6 heavenly-shadow flex items-start gap-4">
                   <span className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-[20px]">schedule</span>
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-headline text-title-md text-primary">{t.officeHoursTitle}</h4>
                     <p className="font-body text-body-sm text-on-surface-variant mt-1">
                       {t.officeHoursDesc}

@@ -11,14 +11,20 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
   const { t } = useLanguage();
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-pure-white via-cloud-white to-sky-blue/60 border-t border-champagne-gold/60 pt-14 pb-10">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-pure-white via-cloud-white to-sky-blue/60 border-t border-champagne-gold/60 pt-12 sm:pt-14 pb-8 sm:pb-10">
       {withCloudBackdrop && (
         <>
-          <div className="absolute inset-0 pointer-events-none opacity-35">
-            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover" />
+          <div data-parallax-speed="0.06" className="absolute inset-0 pointer-events-none opacity-35">
+            <img src={STITCH_IMAGES.softCloudVeil} alt="" className="w-full h-full object-cover scale-105" />
           </div>
-          <div className="absolute top-4 left-12 w-72 h-28 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none" />
-          <div className="absolute bottom-4 right-12 w-80 h-28 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none" />
+          <div
+            data-parallax-speed="0.08"
+            className="absolute top-4 left-4 sm:left-12 w-52 sm:w-72 h-24 sm:h-28 rounded-full bg-pure-white/75 blur-3xl animate-cloud-slow pointer-events-none"
+          />
+          <div
+            data-parallax-speed="-0.08"
+            className="absolute bottom-4 right-4 sm:right-12 w-56 sm:w-80 h-24 sm:h-28 rounded-full bg-pure-white/75 blur-3xl animate-cloud-reverse pointer-events-none"
+          />
         </>
       )}
 
@@ -38,8 +44,10 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
                   <path d="M18 7v22M11 14h14" />
                 </svg>
               </div>
-              <div>
-                <p className="font-headline text-title-lg text-primary">{t.footerChurchName}</p>
+              <div className="min-w-0">
+                <p className="font-headline text-base sm:text-title-lg text-primary leading-snug">
+                  {t.footerChurchName}
+                </p>
                 <p className="font-label text-label-sm text-secondary">{t.footerLocation}</p>
               </div>
             </div>
@@ -51,23 +59,23 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
 
           <div className="md:col-span-4 flex flex-col gap-3">
             <h3 className="font-headline text-title-md text-primary">{t.footerQuickLinks}</h3>
-            <div className="grid grid-cols-2 gap-2 font-body text-body-sm text-on-surface-variant">
-              <Link to="/#home" className="hover:text-primary">
+            <div className="grid grid-cols-2 gap-2.5 font-body text-body-sm text-on-surface-variant">
+              <Link to="/#home" className="hover:text-primary transition-colors">
                 {t.navHome}
               </Link>
-              <Link to="/leadership" className="hover:text-primary">
+              <Link to="/leadership" className="hover:text-primary transition-colors">
                 {t.navLeadership}
               </Link>
-              <Link to="/#qurbana" className="hover:text-primary">
+              <Link to="/#qurbana" className="hover:text-primary transition-colors">
                 {t.navQurbana}
               </Link>
-              <Link to="/#organizations" className="hover:text-primary">
+              <Link to="/#organizations" className="hover:text-primary transition-colors">
                 {t.navOrgs}
               </Link>
-              <Link to="/gallery" className="hover:text-primary">
+              <Link to="/gallery" className="hover:text-primary transition-colors">
                 {t.navGallery}
               </Link>
-              <Link to="/#contact" className="hover:text-primary">
+              <Link to="/#contact" className="hover:text-primary transition-colors">
                 {t.navContact}
               </Link>
             </div>
@@ -82,21 +90,21 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
               <Link
                 to="/#contact"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 transition-colors"
+                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 hover:-translate-y-0.5 transition-all"
               >
                 <span className="material-symbols-outlined text-[18px]">public</span>
               </Link>
               <Link
                 to="/#contact"
                 aria-label="YouTube"
-                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 transition-colors"
+                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 hover:-translate-y-0.5 transition-all"
               >
                 <span className="material-symbols-outlined text-[18px]">play_circle</span>
               </Link>
               <Link
                 to="/#contact"
                 aria-label="Email"
-                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 transition-colors"
+                className="w-9 h-9 rounded-full bg-pure-white border border-champagne-gold flex items-center justify-center text-primary hover:bg-sky-blue/40 hover:-translate-y-0.5 transition-all"
               >
                 <span className="material-symbols-outlined text-[18px]">mail</span>
               </Link>
@@ -104,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ withCloudBackdrop = false }) => 
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant font-body text-label-sm">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-on-surface-variant font-body text-label-sm">
           <span>{t.footerCopyright}</span>
           <span>{t.footerCraftNote}</span>
         </div>

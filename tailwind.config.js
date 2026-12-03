@@ -7,6 +7,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        xs: '420px',
+      },
       colors: {
         'pure-white': '#FFFFFF',
         'cloud-white': '#F8FBFF',
@@ -102,4 +105,3 @@ export default {
   },
   plugins: [forms, containerQueries],
 }
-

@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --scroll-y: 0px;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -25,56 +29,257 @@
   box-shadow: 0 12px 36px -8px rgba(112, 45, 66, 0.06), 0 4px 16px -4px rgba(169, 208, 240, 0.28);
 }
 
+.heavenly-card {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease-out;
+}
+
+.heavenly-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 44px -10px rgba(112, 45, 66, 0.1),
+    0 8px 24px -4px rgba(169, 208, 240, 0.38);
+}
+
 .sunlight-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(232, 216, 173, 0.42) 0%, rgba(220, 238, 255, 0.25) 45%, rgba(255, 255, 255, 0) 78%);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(232, 216, 173, 0.45) 0%,
+    rgba(220, 238, 255, 0.28) 45%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+.heavenly-rays {
+  background: conic-gradient(
+    from 165deg at 50% -12%,
+    transparent 0deg,
+    rgba(232, 216, 173, 0.22) 10deg,
+    transparent 20deg,
+    rgba(255, 255, 255, 0.4) 30deg,
+    transparent 42deg,
+    rgba(220, 238, 255, 0.35) 54deg,
+    transparent 68deg,
+    rgba(232, 216, 173, 0.25) 80deg,
+    transparent 95deg
+  );
+  filter: blur(18px);
+  transform-origin: 50% 0%;
+  animation: rayShimmer 12s ease-in-out infinite;
+}
+
+.celestial-halo {
+  position: relative;
+}
+
+.celestial-halo::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 216, 173, 0.55) 0%,
+    rgba(220, 238, 255, 0.35) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  animation: haloPulse 5.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn-heavenly {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-heavenly::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: left 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-heavenly:hover::after {
+  left: 140%;
+}
+
+.heaven-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(232, 216, 173, 0.65) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: moteRise var(--mote-duration, 14s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* Parallax layer helpers */
+[data-parallax-speed] {
+  will-change: transform;
 }
 
 @keyframes cloudDrift {
-  0%, 100% {
-    transform: translateX(0px) translateY(0px);
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
   }
   50% {
-    transform: translateX(22px) translateY(-8px);
+    transform: translate3d(26px, -10px, 0);
   }
 }
 
 @keyframes cloudDriftReverse {
-  0%, 100% {
-    transform: translateX(0px) translateY(0px);
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
   }
   50% {
-    transform: translateX(-20px) translateY(6px);
+    transform: translate3d(-24px, 8px, 0);
+  }
+}
+
+@keyframes cloudBillow {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(18px, -10px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes mistGlide {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0px, 0);
+  }
+  50% {
+    transform: translate3d(3%, -6px, 0);
   }
 }
 
 @keyframes gentleRise {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translate3d(0, 28px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes sunRayPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.72;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes rayShimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1) rotate(-1.5deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06) rotate(1.5deg);
+  }
+}
+
+@keyframes haloPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
 @keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px);
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.75);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -72px, 0) scale(1.15);
+  }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes crossGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(197, 161, 91, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgba(197, 161, 91, 0.45);
   }
 }
 
@@ -86,6 +291,14 @@
   animation: cloudDriftReverse 22s ease-in-out infinite;
 }
 
+.animate-cloud-billow {
+  animation: cloudBillow 15s ease-in-out infinite;
+}
+
+.animate-mist-glide {
+  animation: mistGlide 26s ease-in-out infinite;
+}
+
 .animate-sun-pulse {
   animation: sunRayPulse 9s ease-in-out infinite;
 }
@@ -94,26 +307,69 @@
   animation: floatGentle 6s ease-in-out infinite;
 }
 
+.animate-hero-enter {
+  animation: heroEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-enter-delay-1 {
+  animation: heroEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.animate-hero-enter-delay-2 {
+  animation: heroEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cross-glow {
+  animation: crossGlow 4.5s ease-in-out infinite;
+}
+
 .rise-on-scroll {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rise-pending {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translate3d(0, 32px, 0);
 }
 
 .rise-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-cloud-slow,
   .animate-cloud-reverse,
+  .animate-cloud-billow,
+  .animate-mist-glide,
   .animate-sun-pulse,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .animate-hero-enter,
+  .animate-hero-enter-delay-1,
+  .animate-hero-enter-delay-2,
+  .animate-modal-enter,
+  .animate-cross-glow,
+  .heavenly-rays,
+  .celestial-halo::before,
+  .heaven-mote {
     animation: none !important;
+  }
+  .btn-heavenly::after {
+    display: none !important;
+  }
+  .heavenly-card,
+  .heavenly-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+  [data-parallax-speed] {
+    transform: none !important;
   }
   .rise-on-scroll,
   .rise-pending,
@@ -126,4 +382,3 @@
     scroll-behavior: auto !important;
   }
 }
-
